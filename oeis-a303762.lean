@@ -14,7 +14,7 @@ def Machine.run {α σ} (M : Machine α σ) (q : σ) : List α → σ
   | [] => q
   | a :: w => M.run (M.step q a) w
 
-/-- A finite checked invariant proves correctness on words of every length. -/
+/- A finite checked invariant proves correctness on words of every length. -/
 set_option maxRecDepth 16000 in
 set_option maxHeartbeats 400000 in
 theorem invariant {α σ : Type} (M : Machine α σ) (I : σ → Prop)
@@ -25,7 +25,7 @@ theorem invariant {α σ : Type} (M : Machine α σ) (I : σ → Prop)
   | nil => exact safe q hq
   | cons a w ih => exact ih _ (close q hq a)
 
-/-- Finite simulation with a supplied closed enumeration of reachable states. -/
+/- Finite simulation with a supplied closed enumeration of reachable states. -/
 set_option maxRecDepth 16000 in
 set_option maxHeartbeats 400000 in
 theorem simulate {α σ ι : Type} (M : Machine α σ) (reps : ι → σ)
@@ -1896,7 +1896,7 @@ theorem enc_inj : Function.Injective enc := by
   intro s t h; have hh := congrArg Nat.primeFactors h
   rw [factors_enc,factors_enc] at hh; exact Finset.image_injective injp hh
 open Finset
-/-- An omitted factor at least as large as the deleted one is enough. -/
+/- An omitted factor at least as large as the deleted one is enough. -/
 set_option maxRecDepth 16000 in
 set_option maxHeartbeats 400000 in
 theorem weight_bound (p : ℕ → ℕ) (pos : ∀ k, 0 < p k) (inc : Monotone p)
@@ -1913,7 +1913,7 @@ theorem weight_bound (p : ℕ → ℕ) (pos : ∀ k, 0 < p k) (inc : Monotone p)
 end A303762Cert
 
 namespace A303762Cert
-/-- Concatenate a high chunk to a bounded low chunk. -/
+/- Concatenate a high chunk to a bounded low chunk. -/
 def cat4 (m a b : Nat) := 2^m*b+a
 theorem cat_mod {m a : Nat} (ha : a<2^m) (b : Nat) : cat4 m a b % 2^m = a := by simp [cat4,Nat.add_mod, Nat.mod_eq_of_lt ha]
 theorem cat_div {m a : Nat} (ha : a<2^m) (b : Nat) : cat4 m a b / 2^m = b := by simp [cat4, Nat.mul_add_div (by positivity : 0<2^m),Nat.div_eq_of_lt ha]
